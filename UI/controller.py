@@ -60,4 +60,9 @@ class Controller:
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
+    def handle_cammino_min(self, e):
+        lista_cammino = self._model.cammino_minimo(soglia=self._view.txt_soglia.value)
+        self._view.lista_visualizzazione_3.controls.clear()
+        self._view.lista_visualizzazione_3.controls.append(f"nodo 1 {lista_cammino[0]} ----> nodo 2 {lista_cammino[1]}\n"
+                                                           f"nodo 2 {lista_cammino[1]} ----> nodo 3 {lista_cammino[2]}")
 
