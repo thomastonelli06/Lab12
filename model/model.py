@@ -25,6 +25,9 @@ class Model:
         """
         # TODO
         self.G.clear()
+        self.min = None
+        self.max = None
+        self.lista_pesi = []
         dao = DAO()
         magazzini = dao.get_magazzini()
         rotte = dao.get_rotte(year)
@@ -70,14 +73,28 @@ class Model:
         :return maggiori: archi con peso > soglia
         """
         # TODO
+
         minori = 0
         maggiori = 0
+        '''
         for peso in self.lista_pesi:
             if peso < soglia:
                 minori+= 1
             else: maggiori+= 1
 
         return minori, maggiori
+        '''
+        for mag1, mag2, dati in self.G.edges(data=True):
+            peso = dati['weight']
+            if peso < soglia:
+                minori += 1
+
+            if peso > soglia:
+                maggiori += 1
+
+        return minori, maggiori
+
+
 
 
 
