@@ -10,6 +10,10 @@ class Model:
         """Definire le strutture dati utili"""
         # TODO
         self.G = nx.Graph()
+        self.min = None
+        self.max = None
+        self.lista_pesi = []
+
 
 
 
@@ -24,8 +28,7 @@ class Model:
         dao = DAO()
         magazzini = dao.get_magazzini()
         rotte = dao.get_rotte(year)
-        for magazzino in magazzini.values():
-            self.G.add_node(magazzino)
+
         for rotta in rotte.values():
             dist = float(rotta.distanza)
 
@@ -35,6 +38,14 @@ class Model:
                 peso = dist * 1.5
             else:
                 peso = dist * 2
+
+            if self.min is None or peso < self.min:
+                self.min = peso
+            if self.max is None or peso > self.max:
+                self.max = peso
+
+            self.lista_pesi.append(peso)
+
             self.G.add_edge(rotta.id_magazzino1, rotta.id_magazzino2, weight = peso)
 
 
@@ -47,6 +58,7 @@ class Model:
         :return: il peso massimo degli archi nel grafo
         """
         # TODO
+        return self.min, self.max
 
 
 
@@ -58,6 +70,16 @@ class Model:
         :return maggiori: archi con peso > soglia
         """
         # TODO
+        minori = 0
+        maggiori = 0
+        for peso in self.lista_pesi:
+            if peso < soglia:
+                minori+= 1
+            else: maggiori+= 1
+
+        return minori, maggiori
+
+
 
     """Implementare la parte di ricerca del cammino minimo"""
     # TODO
