@@ -2,13 +2,14 @@ import networkx as nx
 
 from database import dao
 from database.dao import DAO
+from model.rotta import Rotta
 
 
 class Model:
     def __init__(self):
         """Definire le strutture dati utili"""
         # TODO
-        self.graph = nx.Graph()
+        self.G = nx.Graph()
 
 
 
@@ -19,28 +20,23 @@ class Model:
         Il peso del grafo è dato dal prodotto "distanza * fattore_strada"
         """
         # TODO
-        self.graph.clear()
-        magazzini = dao.DAO.get_magazzini()
-        rotte = dao.DAO.get_rotte(year)
-        for magazzino in magazzini:
-            self.graph.add_node(magazzino)
-        for rotta in rotte:
-            dist = rotta['distanza']
+        self.G.clear()
+        dao = DAO()
+        magazzini = dao.get_magazzini()
+        rotte = dao.get_rotte(year)
+        for magazzino in magazzini.values():
+            self.G.add_node(magazzino)
+        for rotta in rotte.values():
+            dist = float(rotta.distanza)
 
-            if rotta["tipo_strada"] == "autostrada":
+            if rotta.tipo_strada == "autostrada":
                 peso = dist * 1
-            elif rotta["tipo_strada"] == "statale":
+            elif rotta.tipo_strada == "statale":
                 peso = dist * 1.5
             else:
                 peso = dist * 2
-            self.graph.add_edge(rotta["id_magazzino1"], rotta["id_magazzino2"], weight = peso)
+            self.G.add_edge(rotta.id_magazzino1, rotta.id_magazzino2, weight = peso)
 
-            print("Numero nodi:", self.graph.number_of_nodes())
-            print("Numero archi:", self.graph.number_of_edges())
-
-            print("Archi e pesi:")
-            for magazzino1, magazzino2, dati in self.graph.edges(data=True):
-                print(magazzino1, magazzino2, dati)
 
 
 
@@ -51,6 +47,7 @@ class Model:
         :return: il peso massimo degli archi nel grafo
         """
         # TODO
+
 
 
     def count_edges_by_threshold(self, soglia):

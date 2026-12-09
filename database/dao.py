@@ -9,7 +9,7 @@ class DAO:
     """
     # TODO
     def get_magazzini(self):
-        cnx = DBConnect().get_connection()
+        cnx = DBConnect.get_connection()
         result = {}
         cursor = cnx.cursor(dictionary=True)
         query = "SELECT * FROM magazzino"
@@ -21,13 +21,13 @@ class DAO:
         return result
 
     def get_rotte(self, anno):
-        cnx = DBConnect().get_connection()
+        cnx = DBConnect.get_connection()
         result = {}
         cursor = cnx.cursor(dictionary=True)
         query = "SELECT * FROM rotta WHERE anno <= %s"
         cursor.execute(query, (anno,))
 
-        magazzini = self.get_nodi()
+        magazzini = self.get_magazzini()
         result = {}
 
         for row in cursor:
