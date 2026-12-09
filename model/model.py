@@ -106,19 +106,19 @@ class Model:
         ultimo_nodo = lista_cammino[-1]
 
         if len(lista_cammino) == 3: #possom fermarmi a 2 archi pk tanto se aggiungo archi peso sicuramente aumenta continuando su quei primi 3 nodi.
-            if peso_attuale is None or peso_attuale < self.peso_migliore:
+            if self.peso_migliore is None or peso_attuale < self.peso_migliore:
                 self.peso_migliore = peso_attuale
                 self.cammino_migliore = lista_cammino.copy()
 
-                return
+            return
         else:
             for vicino in self.G.neighbors(ultimo_nodo):
                 if vicino not in lista_cammino:
                     peso = float(self.G[ultimo_nodo][vicino]["weight"])
                     if peso > soglia:
                         lista_cammino.append(vicino)
-                        peso_attuale += peso
-                        self.ricorsione(lista_cammino, peso_attuale, soglia)
+
+                        self.ricorsione(lista_cammino, peso_attuale+peso, soglia)
 
                         lista_cammino.pop()
 
